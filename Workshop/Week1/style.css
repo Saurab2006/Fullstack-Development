@@ -1,0 +1,286 @@
+
+/* General Style */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #263238;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background-color: #286044;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+header img {
+    width: 120px;
+    background-color: white;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+header p {
+    margin: 5px 0 0;
+}
+
+/* Navigation */
+nav {
+    background-color: #b62535;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 14px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffe08a;
+}
+
+/* Main Layout */
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 15px;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 20px;
+}
+
+.content {
+    min-width: 0;
+}
+
+/* Sections and Sidebar */
+section,
+aside {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Headings */
+h2 {
+    color: #173e68;
+    border-bottom: 2px solid #e5eaf0;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #b62535;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+}
+
+.banner {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Course Table */
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    background-color: #173e68;
+    color: white;
+}
+
+th,
+td {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background-color: #f0f3f6;
+}
+
+tr:hover {
+    background-color: #e5edf5;
+}
+
+/* Learning Resources */
+.resource-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+figure {
+    flex: 1;
+    min-width: 200px;
+    margin: 0;
+}
+
+figure img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+figcaption {
+    font-size: 14px;
+    color: #666666;
+}
+
+/* Links */
+a {
+    color: #1e5682;
+}
+
+nav a {
+    color: white;
+}
+
+/* Video Section */
+#media {
+    text-align: center;
+}
+
+#media h2 {
+    text-align: left;
+}
+
+#media h3 {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+/* Professional Video Size */
+#media video {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    max-height: 450px;
+    height: auto;
+    object-fit: contain;
+    margin: 20px auto;
+    border-radius: 12px;
+    background-color: #eeeeee;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Video Description */
+#media p {
+    text-align: center;
+    margin: 15px 0;
+}
+
+/* Audio Player */
+#media audio {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 15px auto;
+}
+
+/* Sidebar */
+aside {
+    background-color: #eaf0f6;
+    align-self: start;
+}
+
+aside img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+aside li {
+    margin-bottom: 8px;
+}
+
+/* Footer */
+footer {
+    background-color: #286044;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Tablet Screen */
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Screen */
+@media (max-width: 550px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    main {
+        padding: 0 10px;
+    }
+
+    section,
+    aside {
+        padding: 15px;
+    }
+
+    .resource-box {
+        flex-direction: column;
+    }
+
+    #media video {
+        width: 100%;
+        max-width: 300px;
+        max-height: 420px;
+    }
+
+    #media audio {
+        width: 100%;
+    }
+}
