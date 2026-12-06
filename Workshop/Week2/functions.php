@@ -1,6 +1,4 @@
-
 <?php
-
 // Function 1: Format course duration
 function formatDuration($weeks) {
     if ($weeks == 1) {
@@ -9,8 +7,6 @@ function formatDuration($weeks) {
 
     return $weeks . " weeks";
 }
-
-
 // Function 2: Get courses by level
 function getCoursesByLevel($courses, $level) {
 
@@ -19,8 +15,6 @@ function getCoursesByLevel($courses, $level) {
     });
 
 }
-
-
 // Function 3: Get course summaries
 function getCourseSummaries($courses) {
 
@@ -30,8 +24,6 @@ function getCourseSummaries($courses) {
     }, $courses);
 
 }
-
-
 // Function 4: Calculate total study weeks
 function getTotalWeeks($courses) {
 
