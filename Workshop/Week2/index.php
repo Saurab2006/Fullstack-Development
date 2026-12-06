@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/functions.php';
-// Task 2: Store repeated course content in a PHP array
+
+// Task 2: Store course information in an array
 $featuredCourses = [
     [
         "title" => "Web Development",
@@ -12,7 +13,6 @@ $featuredCourses = [
             "Length" => "6 weeks"
         ]
     ],
-
     [
         "title" => "Artificial Intelligence",
         "description" => "Learn the basic concepts and technologies of AI.",
@@ -23,7 +23,6 @@ $featuredCourses = [
             "Length" => "8 weeks"
         ]
     ],
-
     [
         "title" => "Cloud Systems",
         "description" => "Understand cloud computing and online services.",
@@ -36,56 +35,33 @@ $featuredCourses = [
     ]
 ];
 
-
-// Task 3: Use built-in array functions
-// 3.1 Filter beginner courses
-$beginnerCourses = array_filter(
-    $featuredCourses,
-    fn($course) => $course["category"]["Level"] === "Beginner"
-);
-// 3.2 Map courses into summary lines
-$courseSummaries = array_map(
-    fn($course) => $course["title"] . " (" .
-        $course["category"]["Length"] . ")",
-    $featuredCourses
-);
-// 3.3 Calculate total study time
-$totalWeeks = array_reduce(
-    $featuredCourses,
-    fn($total, $course) =>
-        $total + (int) $course["category"]["Length"],
-    0
-);
-// Task 4: Use reusable functions
+// Task 4: Call reusable functions from functions.php
 $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
 $courseSummaries = getCourseSummaries($featuredCourses);
 $totalWeeks = getTotalWeeks($featuredCourses);
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Biratnagar International College</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
     <!-- Header -->
     <header>
-
         <img src="college-logo.png.jpeg" alt="College Logo">
 
         <div>
             <h1>Student Learning Resource Platform</h1>
             <p>Biratnagar International College</p>
         </div>
-
     </header>
-
 
     <!-- Navigation -->
     <nav>
@@ -96,12 +72,16 @@ $totalWeeks = getTotalWeeks($featuredCourses);
         <a href="#media">Media</a>
         <a href="#about">About</a>
     </nav>
+
     <!-- Main Content -->
     <main>
+
         <div class="content">
+
             <!-- Home Section -->
             <section id="home">
                 <h2>Welcome to the Learning Platform</h2>
+
                 <p>
                     This platform helps students find module information,
                     learning materials and useful study resources.
@@ -111,18 +91,15 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                     class="banner"
                     src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1200&q=80"
                     alt="Students learning together">
-
             </section>
+
             <!-- Course Modules -->
             <section id="modules">
                 <h2>Course Modules</h2>
-
                 <p>Modules for the current study period:</p>
 
                 <div class="table-scroll">
-
                     <table>
-
                         <tr>
                             <th>Module</th>
                             <th>Module Name</th>
@@ -178,17 +155,13 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                             <td>ML1</td>
                             <td>5N</td>
                         </tr>
-
                     </table>
-
                 </div>
-
             </section>
+
             <!-- Learning Resources -->
             <section id="resources">
-
                 <h2>Learning Resources</h2>
-
                 <p>Explore our available learning courses:</p>
 
                 <div class="course-container">
@@ -215,9 +188,11 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
                             <p>
                                 Duration:
-                                <?php echo htmlspecialchars(
+                                <?php
+                                echo htmlspecialchars(
                                     formatDuration((int) $course["category"]["Length"])
-                                ); ?>
+                                );
+                                ?>
                             </p>
 
                         </article>
@@ -229,31 +204,16 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                 <h3>Useful Websites</h3>
 
                 <ul>
-                    <li>
-                        <a href="https://www.w3schools.com/html/">HTML Tutorials</a>
-                    </li>
-
-                    <li>
-                        <a href="https://www.w3schools.com/css/">CSS Tutorials</a>
-                    </li>
-
-                    <li>
-                        <a href="https://www.w3schools.com/js/">JavaScript Tutorials</a>
-                    </li>
-
-                    <li>
-                        <a href="https://www.khanacademy.org/">Khan Academy</a>
-                    </li>
+                    <li><a href="https://www.w3schools.com/html/">HTML Tutorials</a></li>
+                    <li><a href="https://www.w3schools.com/css/">CSS Tutorials</a></li>
+                    <li><a href="https://www.w3schools.com/js/">JavaScript Tutorials</a></li>
+                    <li><a href="https://www.khanacademy.org/">Khan Academy</a></li>
                 </ul>
-
             </section>
 
-
-            <!-- Beginner Courses: array_filter -->
+            <!-- Beginner Courses -->
             <section id="beginner">
-
                 <h2>Beginner Courses</h2>
-
                 <p>Courses suitable for beginner students:</p>
 
                 <div class="course-container">
@@ -281,15 +241,11 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                     <?php endforeach; ?>
 
                 </div>
-
             </section>
 
-
-            <!-- Course at a Glance: array_map -->
+            <!-- Course at a Glance -->
             <section id="course-summary">
-
                 <h2>Course at a Glance</h2>
-
                 <p>Quick overview of all available courses:</p>
 
                 <ul class="summary-list">
@@ -303,42 +259,29 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                     <?php endforeach; ?>
 
                 </ul>
-
             </section>
 
-
-            <!-- Total Study Time: array_reduce -->
+            <!-- Total Study Time -->
             <section id="total-time">
-
                 <h2>Total Study Time</h2>
 
                 <p class="total-weeks">
-
                     Total study time:
-                    <strong>
-                        <?php echo $totalWeeks; ?> weeks
-                    </strong>
-
+                    <strong><?php echo $totalWeeks; ?> weeks</strong>
                 </p>
-
             </section>
-
 
             <!-- Video and Audio -->
             <section id="media">
-
                 <h2>Video and Audio Learning</h2>
 
                 <h3>Students Walking at the Campus</h3>
 
                 <video controls>
-
                     <source
                         src="https://videos.pexels.com/video-files/7969427/7969427-uhd_2160_3840_30fps.mp4"
                         type="video/mp4">
-
                     Your browser does not support video.
-
                 </video>
 
                 <p>
@@ -349,21 +292,15 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                 <h3>Study Audio</h3>
 
                 <audio controls>
-
                     <source
                         src="https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3"
                         type="audio/mpeg">
-
                     Your browser does not support audio.
-
                 </audio>
-
             </section>
-
 
             <!-- About -->
             <section id="about">
-
                 <h2>About Us</h2>
 
                 <p>
@@ -371,15 +308,12 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                     students with easy access to course details,
                     useful websites and multimedia learning materials.
                 </p>
-
             </section>
 
         </div>
 
-
         <!-- Sidebar -->
         <aside>
-
             <h2>Student Corner</h2>
 
             <img
@@ -400,13 +334,12 @@ $totalWeeks = getTotalWeeks($featuredCourses);
             <p>
                 Keep up with your studies and course information.
             </p>
-
         </aside>
 
     </main>
+
     <!-- Footer -->
     <footer>
-
         <p>&copy; 2026 Biratnagar International College</p>
     </footer>
 
