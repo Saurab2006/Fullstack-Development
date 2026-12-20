@@ -1,0 +1,12 @@
+<?php
+// Copy to config.php and enter your own database credentials.
+$host = 'localhost';
+$port = PHP_SAPI === 'cli-server' ? 3307 : 3306;
+if (PHP_SAPI === 'cli-server') {
+    $host = '127.0.0.1';
+}
+$db = 'np02cs4a250099';
+$user = 'np02cs4a250099';
+$pass = 'syBAJWcP8f7Gag';
+$charset = 'utf8mb4';
+$dsn = "mysql:host=$host;port=$port;dbname=$db;charset=$charset";
