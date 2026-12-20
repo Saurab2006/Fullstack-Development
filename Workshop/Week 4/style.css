@@ -290,3 +290,9 @@ button, .button { display: inline-block; background: #286044; color: white; bord
 /* Course level and duration */
 .course-card .course-level { display: inline-block; }
 form select { display: block; width: 100%; padding: 10px; margin: 5px 0 12px; font: inherit; }
+
+.course-search { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 24px; }
+.course-search input, .course-search select { width: auto; margin: 0; }
+.pagination { background: transparent; padding: 12px 0; justify-content: flex-start; gap: 8px; }
+.pagination a { color: #286044; padding: 6px 12px; border: 1px solid #286044; border-radius: 5px; }
+.pagination a[aria-current="page"] { background: #286044; color: white; }

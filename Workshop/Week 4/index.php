@@ -1,10 +1,44 @@
 <?php
 require __DIR__ . '/connect.php';
 require __DIR__ . '/course-helpers.php';
-$stmt = $pdo->prepare('SELECT CourseID, CourseName, Description, CourseImage, CourseLevel, DurationWeeks FROM Course ORDER BY CourseID DESC');
+
+$search = trim(is_string($_GET['q'] ?? null) ? $_GET['q'] : '');
+$filter = trim(is_string($_GET['filter'] ?? null) ? $_GET['filter'] : '');
+$levels = ['Beginner', 'Intermediate', 'Advanced'];
+if (!in_array($filter, $levels, true)) {
+    $filter = '';
+}
+$page = max(1, (int) (is_scalar($_GET['page'] ?? null) ? $_GET['page'] : 1));
+$perPage = 3;
+$where = [];
+$params = [];
+if ($search !== '') {
+    $where[] = 'CourseName LIKE :search';
+    $params['search'] = '%' . $search . '%';
+}
+if ($filter !== '') {
+    $where[] = 'CourseLevel = :filter';
+    $params['filter'] = $filter;
+}
+$whereSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
+$count = $pdo->prepare('SELECT COUNT(*) FROM Course' . $whereSql);
+$count->execute($params);
+$totalRecords = (int) $count->fetchColumn();
+$totalPages = max(1, (int) ceil($totalRecords / $perPage));
+$page = min($page, $totalPages);
+$offset = ($page - 1) * $perPage;
+$sql = 'SELECT CourseID, CourseName, Description, CourseImage, CourseLevel, DurationWeeks FROM Course'
+     . $whereSql . ' ORDER BY CourseID DESC LIMIT :limit OFFSET :offset';
+$stmt = $pdo->prepare($sql);
+foreach ($params as $key => $value) {
+    $stmt->bindValue(':' . $key, $value);
+}
+$stmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
+$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $courses = $stmt->fetchAll();
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -128,6 +162,19 @@ $courses = $stmt->fetchAll();
                 <h2>Learning Resources</h2>
                 <p>Explore our available learning courses.</p>
                 <p><a class="button" href="add.php">Add Course</a></p>
+                <form class="course-search" method="get" action="index.php#resources">
+                    <label for="q">Search courses</label>
+                    <input id="q" type="search" name="q" placeholder="Course name" value="<?= escape($search) ?>">
+                    <label for="filter">Level</label>
+                    <select id="filter" name="filter">
+                        <option value="">All levels</option>
+                        <?php foreach ($levels as $level): ?>
+                            <option value="<?= escape($level) ?>" <?= $filter === $level ? 'selected' : '' ?>><?= escape($level) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <button type="submit">Search</button>
+                    <a href="index.php#resources">Reset</a>
+                </form>
                 <div class="course-container">
                 <?php if (!$courses): ?>
                     <p>No records found.</p>
@@ -150,6 +197,15 @@ $courses = $stmt->fetchAll();
                     </article>
                 <?php endforeach; ?>
                 </div>
+
+                <nav class="pagination" aria-label="Course pages">
+                    <?php for ($i = 1; $i <= $totalPages; $i++):
+                        $query = http_build_query(['q' => $search, 'filter' => $filter, 'page' => $i]);
+                    ?>
+                        <a href="index.php?<?= escape($query) ?>#resources" <?= $i === $page ? 'aria-current="page"' : '' ?>><?= $i ?></a>
+                    <?php endfor; ?>
+                </nav>
+                
                 <h3>Useful Websites</h3>
                 <ul>
                     <li><a href="https://www.w3schools.com/html/">HTML Tutorials</a></li>
